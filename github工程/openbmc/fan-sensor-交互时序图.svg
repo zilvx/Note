@@ -1,0 +1,47 @@
+<svg viewBox="0 0 680 470" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>sensor 与 fan 通过 D-Bus 通信的完整交互时序</title>
+<desc>四个参与者：phosphor-hwmon、D-Bus 总线、swampd、PWM sysfs。分初始化阶段（服务发现与订阅）和运行阶段（信号推送与两级 PID 闭环）</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="45" y="40" width="130" height="48" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="110" y="56" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="13" font-weight="500" fill="#04342C">phosphor-hwmon</text>
+<text x="110" y="74" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#0F6E56">sensor 生产者</text>
+<rect x="205" y="40" width="130" height="48" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="270" y="56" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="13" font-weight="500" fill="#2C2C2A">D-Bus 总线</text>
+<text x="270" y="74" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#5F5E5A">ObjectMapper</text>
+<rect x="365" y="40" width="130" height="48" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="430" y="56" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="13" font-weight="500" fill="#042C53">swampd</text>
+<text x="430" y="74" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#185FA5">fan 消费者</text>
+<rect x="525" y="40" width="130" height="48" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="590" y="56" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="13" font-weight="500" fill="#2C2C2A">PWM sysfs</text>
+<text x="590" y="74" text-anchor="middle" dominant-baseline="central" font-family="sans-serif" font-size="11" fill="#5F5E5A">硬件输出</text>
+<line x1="110" y1="88" x2="110" y2="440" stroke="#D3D1C7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="270" y1="88" x2="270" y2="440" stroke="#D3D1C7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="430" y1="88" x2="430" y2="440" stroke="#D3D1C7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="590" y1="88" x2="590" y2="440" stroke="#D3D1C7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect x="40" y="94" width="600" height="22" rx="6" fill="#F1EFE8"/>
+<text x="52" y="105" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#5F5E5A">初始化阶段 · 服务发现与订阅（QEMU 实测覆盖 ①②③④）</text>
+<line x1="425" y1="138" x2="277" y2="138" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="351" y="127" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-size="11" fill="#2C2C2A">① GetObject(path, "Sensor.Value")</text>
+<line x1="275" y1="172" x2="423" y2="172" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="349" y="161" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-size="11" fill="#2C2C2A">② 返回 bus name</text>
+<line x1="425" y1="206" x2="277" y2="206" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="351" y="195" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-size="11" fill="#2C2C2A">③ GetAll → Value/Unit/Min/Max</text>
+<line x1="425" y1="240" x2="277" y2="240" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="351" y="229" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-size="11" fill="#2C2C2A">④ AddMatch(PropertiesChanged)</text>
+<rect x="40" y="256" width="600" height="22" rx="6" fill="#F1EFE8"/>
+<text x="52" y="267" dominant-baseline="central" font-family="sans-serif" font-size="12" font-weight="500" fill="#5F5E5A">运行阶段 · 信号推送与两级 PID 闭环（循环执行）</text>
+<path d="M110 300L150 300L150 316L114 316" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="160" y="308" dominant-baseline="central" font-family="monospace" font-size="11" fill="#2C2C2A">⑤ 每 1s 读 sysfs + 换算</text>
+<line x1="115" y1="340" x2="263" y2="340" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="189" y="329" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-size="11" fill="#2C2C2A">⑥ 写 Value 属性</text>
+<line x1="275" y1="374" x2="423" y2="374" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="349" y="363" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-size="11" fill="#2C2C2A">⑦ PropertiesChanged(sa{sv}as)</text>
+<path d="M430 408L470 408L470 424L434 424" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="480" y="416" dominant-baseline="central" font-family="monospace" font-size="11" fill="#2C2C2A">⑧ 归一化 → 更新缓存</text>
+<line x1="435" y1="452" x2="583" y2="452" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="509" y="441" text-anchor="middle" dominant-baseline="central" font-family="monospace" font-size="11" fill="#2C2C2A">⑨ PID → 写 PWM (0~255)</text>
+</svg>
