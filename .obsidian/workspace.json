@@ -21,12 +21,14 @@
             "id": "398ba52746a96acc",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "markdown",
               "state": {
-                "file": "github工程/openbmc/fan_function.svg"
+                "file": "github工程/openbmc/openbmc-fan-sourcecode.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-image",
-              "title": "fan_function"
+              "icon": "lucide-file",
+              "title": "openbmc-fan-sourcecode"
             }
           }
         ],
@@ -89,7 +91,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 308.11328125
+    "width": 430.22265625
   },
   "right": {
     "id": "a6faffb060725697",
@@ -192,19 +194,43 @@
       "realclaudian:Open Claudian": false
     }
   },
-  "active": "9225ceb5ede72bf3",
+  "active": "398ba52746a96acc",
   "lastOpenFiles": [
-    "github工程/openbmc/未命名.md",
-    "github工程/openbmc/fan_function.svg",
-    "github工程/openbmc/fan-sensor-波形时序图.svg",
+    "github工程/openbmc/p0-access-chains.svg",
+    "github工程/openbmc/p0-event-dump-chain.svg",
+    "github工程/openbmc/openbmc-p0-modules.md",
+    "github工程/openbmc/openbmc-module-priority.md",
+    "github工程/openbmc/power-control-调用链.svg",
+    "github工程/openbmc/openbmc-power-sourcecode.md",
+    "github工程/openbmc/power-control-组件分工.svg",
+    "github工程/openbmc/openbmc-power-control.md",
+    "github工程/openbmc/firmware-update-调用链.svg",
+    "github工程/openbmc/openbmc-firmware-sourcecode.md",
+    "github工程/openbmc/firmware-update-组件分工.svg",
+    "github工程/openbmc/openbmc-firmware-update.md",
+    "github工程/openbmc/openbmc-repo-inventory.md",
     "github工程/openbmc/openbmc-fan-function.md",
+    "github工程/openbmc/openbmc-architecture.md",
+    "github工程/openbmc/fan-sensor-交互时序图.svg",
+    "github工程/openbmc/fan-sensor-波形时序图.svg",
+    "github工程/openbmc/fan_function.svg",
+    "github工程/openbmc/evb-ast2600-构建与验证报告.md",
+    "github工程/openbmc/北向接口&南向接口.md",
+    "面试/项目相关/华为 iBMC\"一键式日志收集\"功能实现分析.md",
+    "github工程/openbmc/tech-stack-构建流程.svg",
+    "github工程/openbmc/tech-stack-分层图.svg",
+    "github工程/openbmc/openbmc-tech-stack.md",
+    "RSS竞品文档/归档.zip",
+    "RSS竞品文档/WinIQSIM2_5.50.083.99.x64.exe",
+    "RSS竞品文档/SMx-K36x_GNSS_TESTSUITE_1.5.5-1.9.15_FULL.exe",
+    "RSS竞品文档/SMW200A_bro_en_3606-8037-12_v1100.pdf",
+    "RSS竞品文档/Remote_Control_SCPI_GettingStarted_en_04.pdf",
+    "RSS竞品文档/R&S WinIQSIM2 Online Help, V22.00.html",
+    "RSS竞品文档",
     "github工程/openbmc/openbmc-sensor-sourcecode.md",
     "github工程/openbmc/openbmc-protocols.md",
     "github工程/openbmc/openbmc-fan-sourcecode.md",
     "github工程/openbmc/openbmc-fan-sensor-dbus.md",
-    "github工程/openbmc/openbmc-architecture.md",
-    "github工程/openbmc/fan-sensor-交互时序图.svg",
-    "github工程/openbmc/evb-ast2600-构建与验证报告.md",
     "面试/AI/免费token.md",
     "github工程/openbmc",
     "github工程",
@@ -216,29 +242,6 @@
     "面试/AI/opencode的常见指令.md",
     "面试/Others/对工作&福利待遇的要求.md",
     "面试/Others/面试准备.md",
-    "面试/项目相关/VSG 矢量信号发生器的产品介绍.md",
-    "未命名.canvas",
-    "2026-11-11.md",
-    "面试/项目相关/HUAWEI ibmc.md",
-    "面试/Others",
-    "面试/Others/自我介绍.md",
-    "图片/Pasted image 20261012101114.png",
-    "图片/Pasted image 20261012101217.png",
-    "面试/项目相关/Hi1620上有精简版linux，HI1711上有完整版linux，请问升级时两个linux时如何协调工作的.md",
-    "面试/项目相关/iBMC涉及的协议详解.md",
-    "面试/项目相关/ibmc 风扇调速.md",
-    "面试/项目相关/iBMC 协议栈全景.md",
-    "面试/C++相关/编译器和调试器.md",
-    "面试/项目相关/华为iBMC架构图.html",
-    "图片/Pasted image 20261012101133.png",
-    "未命名.base",
-    "图片/Pasted image 20250825233705.png",
-    "图片/Pasted image 20250825232116.png",
-    "未命名 1.base",
-    "图片/Pasted image 20260806213320.png",
-    "图片/Pasted image 20250825235656.png",
-    "面试/AI",
-    "面试/嵌入式",
-    "面试/Qt相关"
+    "未命名.canvas"
   ]
 }

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 308" role="img">
+  <title>OpenBMC P0 访问面链路</title>
+  <desc>四条访问链路：Web/Redfish 经 bmcweb 到 ObjectMapper 与状态属性；IPMI 经 net-ipmid 转发 host-ipmid；串口经 SSH 强制命令到 console-server；KVM 经 bmcweb WebSocket 到 obmc-ikvm。</desc>
+  <text x="40" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">P0 管理面：四条访问链路</text>
+  <rect x="40" y="40" width="286" height="110" rx="12" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+  <text x="56" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#0C447C">Web / Redfish</text>
+  <text x="56" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">Vue axios → bmcweb :443</text>
+  <text x="56" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">GET → ObjectMapper.GetSubTree</text>
+  <text x="56" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">POST Reset → RequestedHostTransition</text>
+  <text x="56" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">Properties.GetAll → Sensor.Value</text>
+  <rect x="354" y="40" width="286" height="110" rx="12" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+  <text x="370" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#0C447C">IPMI</text>
+  <text x="370" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">ipmitool UDP 623 → net-ipmid</text>
+  <text x="370" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">D-Bus execute → host handlerMap</text>
+  <text x="370" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">PowerOff → RequestedPowerTransition</text>
+  <text x="370" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">Sensor Reading → Sensor.Value</text>
+  <rect x="40" y="178" width="286" height="110" rx="12" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="56" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#444441">串口 console</text>
+  <text x="56" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">SSH 2200 → dropbear forced command</text>
+  <text x="56" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">client → abstract UNIX socket</text>
+  <text x="56" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">console-server → ttyVUART0</text>
+  <text x="56" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">WebUI → Console.Access.Connect(fd)</text>
+  <rect x="354" y="178" width="286" height="110" rx="12" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="370" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="500" fill="#444441">KVM / 远程视频</text>
+  <text x="370" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">noVNC → /kvm/0 WebSocket</text>
+  <text x="370" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">bmcweb → 127.0.0.1:5900 RFB</text>
+  <text x="370" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">obmc-ikvm ← V4L2 JPEG</text>
+  <text x="370" y="276" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">键鼠 → /dev/hidg0, /dev/hidg1</text>
+</svg>
