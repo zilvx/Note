@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 366" role="img">
+  <title>从设备树到设备节点的驱动绑定路径</title>
+  <desc>上排展示正常绑定路径：DTS status=okay → platform device → driver probe → dev/sys 节点 → 用户态；下排展示仅注册未绑定路径，解释 QEMU 中 KCS 与 VUART 驱动存在但无设备节点。</desc>
+  <text x="32" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">驱动绑定两条路径：probe 成功 vs 仅注册</text>
+
+  <rect x="32" y="42" width="112" height="72" rx="10" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+  <text x="44" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#0C447C">DTS 节点</text>
+  <text x="44" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">status = "okay"</text>
+  <text x="44" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">compatible 匹配</text>
+
+  <rect x="160" y="42" width="112" height="72" rx="10" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+  <text x="172" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#0C447C">platform device</text>
+  <text x="172" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">/sys/bus/platform/</text>
+  <text x="172" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">devices/1e78a080.i2c</text>
+
+  <rect x="288" y="42" width="112" height="72" rx="10" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+  <text x="300" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#0C447C">driver probe</text>
+  <text x="300" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">probe 取 clock/reset</text>
+  <text x="300" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">irq + ioremap</text>
+
+  <rect x="416" y="42" width="112" height="72" rx="10" fill="#EAF3DE" stroke="#97C459" stroke-width="0.5"/>
+  <text x="428" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#3B6D11">设备节点</text>
+  <text x="428" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#3B6D11">/dev/i2c-N</text>
+  <text x="428" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#3B6D11">/sys/class/watchdog0</text>
+
+  <rect x="544" y="42" width="104" height="72" rx="10" fill="#EAF3DE" stroke="#97C459" stroke-width="0.5"/>
+  <text x="556" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#3B6D11">用户态</text>
+  <text x="556" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#3B6D11">phosphor-hwmon</text>
+  <text x="556" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#3B6D11">systemd / networkd</text>
+
+  <text x="146" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5F5E5A">→</text>
+  <text x="274" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5F5E5A">→</text>
+  <text x="402" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5F5E5A">→</text>
+  <text x="530" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5F5E5A">→</text>
+
+  <rect x="32" y="144" width="112" height="88" rx="10" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="44" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#444441">DTS 节点</text>
+  <text x="44" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">status="disabled"</text>
+  <text x="44" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">或 QEMU DTB</text>
+  <text x="44" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">无该节点</text>
+
+  <rect x="160" y="144" width="112" height="88" rx="10" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="172" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#444441">无 platform device</text>
+  <text x="172" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">driver 目录仍存在</text>
+  <text x="172" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">只有 bind/unbind</text>
+  <text x="172" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">无设备链接</text>
+
+  <rect x="288" y="144" width="112" height="88" rx="10" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="300" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#444441">probe 不执行</text>
+  <text x="300" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">dmesg 无对应行</text>
+  <text x="300" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">KCS / VUART / ADC</text>
+  <text x="300" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">PWM tach / mux</text>
+
+  <rect x="416" y="144" width="112" height="88" rx="10" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="428" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#444441">无设备节点</text>
+  <text x="428" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">无 /dev/ipmi-kcsN</text>
+  <text x="428" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">无 /dev/ttyVUART0</text>
+  <text x="428" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">无 /sys/class/pwm</text>
+
+  <rect x="544" y="144" width="104" height="88" rx="10" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="556" y="164" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500" fill="#444441">用户态链路断</text>
+  <text x="556" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">kcsbridge 不启动</text>
+  <text x="556" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">console 用 ttyS4</text>
+  <text x="556" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">需真实板卡 DTB</text>
+
+  <text x="146" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5F5E5A">→</text>
+  <text x="274" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5F5E5A">→</text>
+  <text x="402" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5F5E5A">→</text>
+  <text x="530" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" fill="#5F5E5A">→</text>
+
+  <rect x="32" y="252" width="616" height="96" rx="12" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="48" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#2C2C2A">排障口诀</text>
+  <text x="48" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">① 先看 /sys/bus/&lt;bus&gt;/drivers/&lt;name&gt;/ 下有没有设备链接，再判断驱动是否真的在工作</text>
+  <text x="48" y="310" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">② QEMU 未传 -dtb 时用的是模拟器自带 DTB，与镜像里为真实板卡编译的 DTB 可能不同</text>
+  <text x="48" y="328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">③ defconfig 没写的符号不一定是 n：KCONFIG_MODE=--alldefconfig 会取 Kconfig 默认值</text>
+  <text x="48" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#2C2C2A">evb-ast2600 实测：KCS / VUART 驱动已注册但无设备；ttyS5 是普通 8250 端口</text>
+</svg>

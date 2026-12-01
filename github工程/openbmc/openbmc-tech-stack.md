@@ -2,7 +2,7 @@
 
 > 从三个维度梳理 OpenBMC 的技术栈：**构建链**（Yocto/BitBake）、**运行时分层**（六层架构）、**语言与框架**。
 > 结合本机实际编译 `evb-ast2600` 镜像与 fan/sensor 源码分析的经验说明。
-> 配套文档：`openbmc-architecture.md`、`openbmc-protocols.md`、`openbmc-fan-sourcecode.md`、`openbmc-sensor-sourcecode.md`。
+> 配套文档：`openbmc-architecture.md`、`openbmc-protocols.md`、`openbmc-fan-sourcecode.md`、`openbmc-sensor-sourcecode.md`。嵌入式侧（BSP/启动链/硬件接口/系统基础）的深入解析见 `openbmc-embedded-stack.md`。
 
 ## 1. 一句话概括
 

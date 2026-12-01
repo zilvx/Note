@@ -2,7 +2,7 @@
 
 > 本文整理自"请你介绍 openbmc 的 fan 微组件实现了什么功能"一问的回复。
 > fan 微组件指守护进程 **`phosphor-pid-control`（进程名 `swampd`）**——一个按配置运行的**闭环温控/风扇调速器**。
-> 配套文档：`openbmc-fan-sensor-dbus.md`（通信流程）、`openbmc-fan-sourcecode.md`（源码精读）、`openbmc-sensor-sourcecode.md`（sensor 侧源码）。
+> 配套文档：`openbmc-fan-sensor-dbus.md`（通信流程）、`openbmc-fan-sourcecode.md`（源码精读）、`openbmc-sensor-sourcecode.md`（sensor 侧源码）、`openbmc-fan-codebuddy-guide.md`（IDE 打开与代码导航）。
 
 ## 1. 一句话定位
 

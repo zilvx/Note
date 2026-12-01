@@ -3,6 +3,7 @@
 > 以 `fan`（风扇控制）与 `sensor`（传感器采集）两个微组件为例，剖析 OpenBMC 中最典型的 D-Bus 发布/订阅通信链路。
 > 第一部分基于上游源码逐行分析，第二部分在 QEMU 运行的 BMC 上用 `busctl` 实测验证。
 > 生成日期：2026-11-26
+> 相关导航：`openbmc-fan-codebuddy-guide.md`（用 CodeBuddy 打开 fan 源码并按行号导读）。
 
 ---
 

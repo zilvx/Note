@@ -1,7 +1,8 @@
 # OpenBMC fan 微组件（phosphor-pid-control / swampd）源码精读
 
 > 本文整理 fan 微组件的核心源码，逐段标注真实文件路径与行号，作为 `openbmc-fan-sensor-dbus.md`（通信流程）与功能介绍的代码级索引。
-> 分析版本：`phosphor-pid-control` @ `60fafd1`，源码位于 `/tmp/obmc-analysis/pid-control-src`（从配方 `SRCREV` checkout）。
+> 分析版本：`phosphor-pid-control` @ `60fafd1`；源码持久副本位于 `~/Desktop/Projects/openbmc-sources/pid-control-src`（从配方 `SRCREV` checkout，早期分析用的 `/tmp/obmc-analysis/pid-control-src` 已不再依赖）。
+> 快速导航（CodeBuddy 打开方式 + 按行号跳转的代码导读）见 `openbmc-fan-codebuddy-guide.md`。
 
 ## 1. 源码版本与整体结构
 

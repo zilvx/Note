@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 440" role="img">
+  <title>Redfish 与 IPMI 两条协议请求链对照</title>
+  <desc>左侧为 Redfish GET 请求从 TLS 到 D-Bus 再到 JSON 响应的 20 步链路；右侧为 IPMI 命令从 UDP 623 到 RMCP+ 会话再到 host-ipmid handlerMap 的链路。</desc>
+  <text x="32" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">两条典型请求链：Redfish GET vs IPMI 命令</text>
+
+  <rect x="32" y="40" width="300" height="384" rx="12" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+  <text x="48" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0C447C">Redfish GET /redfish/v1/Systems/0</text>
+  <text x="48" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">1. systemd fd bmcweb_443_https_auth</text>
+  <text x="64" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">app.hpp:134</text>
+  <text x="48" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">2. async_detect_ssl → TLS/ALPN</text>
+  <text x="64" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">http_connection.hpp:207</text>
+  <text x="48" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">3. 认证 mTLS/X-Token/Cookie/Basic</text>
+  <text x="64" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">authentication.hpp:263</text>
+  <text x="48" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">4. BMCWEB_ROUTE trie 匹配 + privilege</text>
+  <text x="64" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">routing.hpp:298</text>
+  <text x="48" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">5. OData-Version 4.0 / $expand / If-Match</text>
+  <text x="64" y="242" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">query.hpp:124</text>
+  <text x="48" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">6. ObjectMapper.GetSubTree(sias)</text>
+  <text x="64" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">sensors.hpp:274</text>
+  <text x="48" y="298" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">7. Properties.GetAll → a{sv}</text>
+  <text x="64" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">asio/property.hpp:20</text>
+  <text x="48" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">8. 拼 @odata / Actions / Links</text>
+  <text x="64" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">systems.hpp:3073</text>
+  <text x="48" y="370" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">9. ETag/304 → application/json</text>
+  <text x="64" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#185FA5">complete_response_fields.hpp:135</text>
+  <text x="48" y="410" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#0C447C">AsyncResp 析构触发 res.end()</text>
+
+  <rect x="348" y="40" width="300" height="384" rx="12" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="364" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#444441">IPMI Chassis Control (0x00/0x02)</text>
+  <text x="364" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">1. UDP 623 socket activation</text>
+  <text x="380" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">phosphor-ipmi-net@.socket:4</text>
+  <text x="364" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">2. RMCP 4B 头校验 version/seq/class</text>
+  <text x="380" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">message_parsers.cpp:27</text>
+  <text x="364" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">3. IPMI2.0 session / RAKP / HMAC-SHA1</text>
+  <text x="380" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">rakp12.cpp:69 · rakp34.cpp:158</text>
+  <text x="364" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">4. LAN 消息 netfn/LUN/cmd/data</text>
+  <text x="380" y="206" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">message.hpp:57</text>
+  <text x="364" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">5. net 表未命中 → D-Bus execute</text>
+  <text x="380" y="242" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">command_table.cpp:101</text>
+  <text x="364" y="262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">6. host handlerMap[(netfn&lt;&lt;8)|cmd]</text>
+  <text x="380" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">ipmid-new.cpp:249</text>
+  <text x="364" y="298" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">7. data 0x00 → Chassis::Off</text>
+  <text x="380" y="314" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">chassishandler.cpp:1450</text>
+  <text x="364" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">8. 写 RequestedPowerTransition</text>
+  <text x="380" y="350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">chassishandler.cpp:911</text>
+  <text x="364" y="370" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">9. state-manager → 主机电源动作</text>
+  <text x="380" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#5F5E5A">见 openbmc-power-sourcecode.md</text>
+  <text x="364" y="410" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#444441">入站 checksum 未校验（实现缺口）</text>
+</svg>

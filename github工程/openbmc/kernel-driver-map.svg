@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 476" role="img">
+  <title>AST2600 内核驱动到用户态映射</title>
+  <desc>四层映射：硬件与 DTS 节点、内核驱动、/dev 与 sysfs 节点、用户态消费者，标注本 QEMU 构建的实际启用状态。</desc>
+  <text x="32" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">AST2600 内核驱动 → 节点 → 用户态</text>
+
+  <rect x="32" y="40" width="616" height="86" rx="12" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="48" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#444441">① 硬件 / 设备树（aspeed-g6.dtsi + ast2600-evb.dts）</text>
+  <text x="48" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">SPI-NOR 分区 · I2C 0..15 · GPIO 208+36 · WDT1 · RTC · VIDEO/GFX · VHUB · MAC0..3 · KCS/VUART（本板 disabled）</text>
+  <text x="48" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">SCU(syscon@1e6e2000) 提供 clock/reset/IRQ；reserved-memory 提供 video(64MB) + framebuffer(16MB)</text>
+  <text x="48" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#444441">g6.dtsi:343 · evb.dts:179/31-43 · openbmc-flash-layout-64.dtsi:11-34</text>
+
+  <rect x="32" y="134" width="616" height="104" rx="12" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+  <text x="48" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0C447C">② 内核驱动（全部内建，无 /proc/modules）</text>
+  <text x="48" y="174" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">aspeed-i2c-bus · spi-aspeed-smc · gpio_aspeed · aspeed_wdt · aspeed-rtc · lm75</text>
+  <text x="48" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">aspeed-video · aspeed_gfx (DRM) · aspeed-vhub · ftgmac100 + mdio-aspeed · mctp-i2c/usb</text>
+  <text x="48" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">仅注册未绑定：ast-kcs-bmc · aspeed-vuart · aspeed_pwm_tacho · aspeed_adc · i2c-mux/pca954x</text>
+  <text x="48" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#0C447C">clk-ast2600.c:754 · i2c-aspeed.c:998 · spi-aspeed-smc.c:846 · aspeed-video.c:2292</text>
+
+  <rect x="32" y="246" width="616" height="104" rx="12" fill="#EAF3DE" stroke="#97C459" stroke-width="0.5"/>
+  <text x="48" y="266" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#3B6D11">③ /dev 与 /sys 节点</text>
+  <text x="48" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#3B6D11">/dev/i2c-0..9,12..15 · /dev/mtd* + /proc/mtd · /dev/watchdog0 · /dev/rtc0 · /dev/video0</text>
+  <text x="48" y="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#3B6D11">/sys/class/gpio/gpiochip512,720 · /sys/class/drm/card0 · /sys/class/udc/...:p1..p7</text>
+  <text x="48" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#3B6D11">/sys/class/hwmon/hwmon0 (lm75) · eth0..eth3 · 无 /dev/hidg* /dev/ipmi-kcsN /dev/ttyVUART0</text>
+  <text x="48" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#3B6D11">defconfig:157 I2C_CHARDEV · :190 WATCHDOG_SYSFS · :207 VHUB · :210 CONFIGFS_F_HID</text>
+
+  <rect x="32" y="358" width="616" height="104" rx="12" fill="#FAEEDA" stroke="#EACB7A" stroke-width="0.5"/>
+  <text x="48" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#854F0B">④ 用户态消费者</text>
+  <text x="48" y="398" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#854F0B">phosphor-hwmon / dbus-sensors 读 hwmon 与 /dev/i2c-N → 发布 Sensor.Value / FanPwm</text>
+  <text x="48" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#854F0B">obmc-init.sh 挂 rofs/rwfs · flashcp 升级 · obmc-ikvm 采 V4L2 JPEG + 写 hidg · bmcweb 代理 VNC</text>
+  <text x="48" y="434" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#854F0B">phosphor-networkd 配 eth0 · systemd 喂 watchdog · timedate1 管 RTC · kcsbridge/console 在真实板卡</text>
+  <text x="48" y="452" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#854F0B">hwmonio.cpp:120 · obmc-init.sh:183 · ikvm_video.cpp:452 · ethernet_interface.cpp:947</text>
+</svg>

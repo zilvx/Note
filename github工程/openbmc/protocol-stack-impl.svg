@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 470" role="img">
+  <title>OpenBMC 协议分层与实现仓映射</title>
+  <desc>四层协议栈：北向管理协议、网络基础服务、内部 D-Bus 骨架、南向硬件总线，每层标注实现组件与关键源码锚点。</desc>
+  <text x="32" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">协议分层 → 实现仓 → 代码锚点</text>
+
+  <rect x="32" y="40" width="616" height="104" rx="12" fill="#E6F1FB" stroke="#85B7EB" stroke-width="0.5"/>
+  <text x="48" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#0C447C">北向管理面</text>
+  <text x="48" y="80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">Redfish/HTTPS :443 · bmcweb · BMCWEB_ROUTE + nlohmann::json + PAM/cookie</text>
+  <text x="48" y="98" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">IPMI RMCP+ UDP 623 · net-ipmid → D-Bus execute → host-ipmid handlerMap</text>
+  <text x="48" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#185FA5">RFB 5900 · obmc-ikvm (V4L2 JPEG + HID gadget) · bmcweb /kvm/0 WS 透传</text>
+  <text x="48" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#0C447C">http/app.hpp:30 · message_parsers.hpp:51 · kvm_websocket.hpp:32</text>
+
+  <rect x="32" y="152" width="616" height="86" rx="12" fill="#EAF3DE" stroke="#97C459" stroke-width="0.5"/>
+  <text x="48" y="172" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#3B6D11">网络基础服务</text>
+  <text x="48" y="192" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#3B6D11">phosphor-networkd → /etc/systemd/network/*.network（DHCP/DNS/NTP/Address）</text>
+  <text x="48" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#3B6D11">phosphor-time-manager → timedate1 · phosphor-snmp → trap 目标 · rsyslog → 远端日志</text>
+  <text x="48" y="228" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#3B6D11">ethernet_interface.cpp:947 · bmc_epoch.cpp:175 · snmp_notification.cpp:60</text>
+
+  <rect x="32" y="246" width="616" height="104" rx="12" fill="#FAEEDA" stroke="#EACB7A" stroke-width="0.5"/>
+  <text x="48" y="266" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#854F0B">内部通信骨架 · D-Bus</text>
+  <text x="48" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#854F0B">YAML IDL → sdbus++ 生成 common/server/client.hpp · wire 类型 s/o/g/a{sv}/v</text>
+  <text x="48" y="304" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#854F0B">ObjectMapper.GetSubTree(sias) → (path → service) → Properties.GetAll(a{sv})</text>
+  <text x="48" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#854F0B">PropertiesChanged sa{sv}as + match arg0 → dbus-monitor → elog / SNMP trap</text>
+  <text x="48" y="340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#854F0B">types.hpp:220 · ObjectMapper.interface.yaml:74 · match.hpp:157</text>
+
+  <rect x="32" y="358" width="616" height="104" rx="12" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+  <text x="48" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#444441">南向硬件 / 主机总线</text>
+  <text x="48" y="398" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">I2C: hwmon sysfs temp1_input/fan1_input/pwmN 或 /dev/i2c-N + SMBus ioctl</text>
+  <text x="48" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">SPI-NOR/MTD: u-boot/env/kernel/rofs/rwfs + flashcp · KCS/BT over LPC → kcsbridge</text>
+  <text x="48" y="434" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#5F5E5A">PLDM PDU 3B over MCTP msg type 1（本构建未启用 PLDM / eSPI）</text>
+  <text x="48" y="452" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" fill="#444441">sysfs.hpp:8 · MCUTempSensor.cpp:115 · base.h:190 · image_types_phosphor.bbclass:54</text>
+</svg>
